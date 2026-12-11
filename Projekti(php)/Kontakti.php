@@ -3,6 +3,7 @@ require_once __DIR__ . '/includes/security.php';
 session_start();
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/csrf.php';
 require_once __DIR__ . '/includes/mail(kontakti).php';
 
 requireLogin();
@@ -17,6 +18,7 @@ $telefoni = $mesazhi = "";
 $emriBorder = $mbiemriBorder = $emailBorder = $telefoniBorder = $mesazhiBorder = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    csrf_verify(); // V8: refuzon POST pa token të vlefshëm (403)
 
     $emri = $_POST["emri"];
     $mbiemri = $_POST["mbiemri"];
@@ -120,6 +122,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div id="left1">
 
         <form method="POST">
+            <?= csrf_field() ?>
 
             <?php if (!empty($errors['general'])): ?>
                 <p style="margin-top:15px; color:#ff6666; font-weight:bold;">

@@ -4,8 +4,10 @@ require_once __DIR__ . "/classes/user.php";
 require_once __DIR__ . "/classes/contact.php";
 require_once __DIR__ . "/classes/reservation.php";
 require_once __DIR__ . "/classes/vehicle.php";
+require_once __DIR__ . "/includes/csrf.php";
 
 requireAdmin();
+csrf_verify(); // V8: çdo veprim POST i panelit kërkon token të vlefshëm
 
 $user = $_SESSION["user"];
 $isSuperAdmin = isset($user["email"]) && trim(strtolower($user["email"])) === "admin@gmail.com";
@@ -286,7 +288,7 @@ $totalVehicles = count($allVehicles);
 
     <div class="card admin-add-user">
         <h2>Shto përdorues/admin të ri</h2>
-        <form method="post" class="admin-add-form">
+        <form method="post" class="admin-add-form"><?= csrf_field() ?>
             <div class="form-field">
                 <label for="emri">Emri</label>
                 <input type="text" id="emri" name="emri" value="<?php echo htmlspecialchars($createData["emri"], ENT_QUOTES, "UTF-8"); ?>" required>
@@ -377,7 +379,7 @@ $totalVehicles = count($allVehicles);
                                     
                                     <?php if ($isSuperAdmin && !$isSelf): ?>
                                         <?php $nextRole = $row["role"] === "admin" ? "user" : "admin"; ?>
-                                        <form method="post" action="admin-dashboard.php" style="display:inline;">
+                                        <form method="post" action="admin-dashboard.php" style="display:inline;"><?= csrf_field() ?>
                                             <input type="hidden" name="change_role_id" value="<?php echo (int)$row["id"]; ?>">
                                             <input type="hidden" name="new_role" value="<?php echo $nextRole; ?>">
                                             <button type="submit" class="btn" style="padding: 6px 10px; font-size: 12px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;" onclick="return confirm('A jeni i sigurt që dëshironi t\'ia ndryshoni rolin në <?php echo strtoupper($nextRole); ?>?');">
@@ -387,7 +389,7 @@ $totalVehicles = count($allVehicles);
                                     <?php endif; ?>
 
                                     <?php if ($canDelete): ?>
-                                        <form class="user-delete-form" method="post" action="admin-dashboard.php" style="display:inline;">
+                                        <form class="user-delete-form" method="post" action="admin-dashboard.php" style="display:inline;"><?= csrf_field() ?>
                                             <input type="hidden" name="delete_user_id" value="<?php echo (int) $row["id"]; ?>">
                                             <button type="submit" class="user-delete-button" onclick="return confirm('A jeni i sigurt që dëshironi ta fshini këtë përdorues?');">
                                                 Fshij
@@ -416,7 +418,7 @@ $totalVehicles = count($allVehicles);
         <?php if ($vehicleCreateError): ?>
             <div class="alert alert-danger"><?php echo htmlspecialchars($vehicleCreateError, ENT_QUOTES, 'UTF-8'); ?></div>
         <?php endif; ?>
-        <form method="post" enctype="multipart/form-data" class="admin-add-form">
+        <form method="post" enctype="multipart/form-data" class="admin-add-form"><?= csrf_field() ?>
             <div class="form-field">
                 <label for="marka">Marka</label>
                 <input type="text" id="marka" name="marka" value="<?php echo htmlspecialchars($vehicleCreateData['marka'], ENT_QUOTES, 'UTF-8'); ?>" required>
@@ -457,6 +459,7 @@ $totalVehicles = count($allVehicles);
 
     <div class="card admin-users">
         <h2>Lista e veturave</h2>
+        <input type="hidden" id="csrf-token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
         <div id="ajaxVehicleMessage" style="margin-bottom: 12px; font-weight: bold;"></div>
         <div class="table-wrapper">
             <table>
@@ -541,7 +544,7 @@ $totalVehicles = count($allVehicles);
                                         <?php if ($status === "pending"): ?>
                                             
                                             <!-- Butoni Prano (Stiluar me jeshile si Ndërroja Rolin) -->
-                                            <form method="post" action="admin-dashboard.php" style="display:inline;">
+                                            <form method="post" action="admin-dashboard.php" style="display:inline;"><?= csrf_field() ?>
                                                 <input type="hidden" name="reservation_id" value="<?php echo (int)$res["id"]; ?>">
                                                 <input type="hidden" name="update_reservation_status" value="accepted">
                                                 <button type="submit" class="btn" style="padding: 6px 10px; font-size: 12px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;" onclick="return confirm('A dëshironi ta pranoni këtë rezervim?');">
@@ -550,7 +553,7 @@ $totalVehicles = count($allVehicles);
                                             </form>
                                             
                                             <!-- Butoni Refuzo (Stiluar me të kuqe si Fshij) -->
-                                            <form method="post" action="admin-dashboard.php" style="display:inline;">
+                                            <form method="post" action="admin-dashboard.php" style="display:inline;"><?= csrf_field() ?>
                                                 <input type="hidden" name="reservation_id" value="<?php echo (int)$res["id"]; ?>">
                                                 <input type="hidden" name="update_reservation_status" value="refused">
                                                 <button type="submit" class="user-delete-button" onclick="return confirm('A dëshironi ta refuzoni këtë rezervim?');">
@@ -595,7 +598,7 @@ $totalVehicles = count($allVehicles);
                             <td class="message-cell"><?php echo nl2br(htmlspecialchars($message["message"], ENT_QUOTES, "UTF-8")); ?></td>
                             <td><?php echo htmlspecialchars($message["created_at"], ENT_QUOTES, "UTF-8"); ?></td>
                             <td>
-                                <form class="message-delete-form" method="post" action="admin-dashboard.php">
+                                <form class="message-delete-form" method="post" action="admin-dashboard.php"><?= csrf_field() ?>
                                     <input type="hidden" name="delete_message_id" value="<?php echo (int) $message["id"]; ?>">
                                     <button type="submit" class="user-delete-button" onclick="return confirm('A jeni i sigurt që dëshironi ta fshini këtë mesazh?');">
                                         Fshij

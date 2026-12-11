@@ -1,6 +1,7 @@
 <?php
 require_once "db.php";
 require_once "includes/auth.php";
+require_once "includes/csrf.php";
 require_once "includes/mail.php";
 requireLogin();
 
@@ -80,6 +81,10 @@ if ($db !== null) {
 if ($vetura_row && isset($vetura_row["cmimi_ditor"])) {
     $makina_cmimi = (float) $vetura_row["cmimi_ditor"];
     $cmimi_total  = $ditet * $makina_cmimi;
+} else {
+    // Vërejtja e 4.8: kur vetura nuk gjendet, nuk shfaqet kurrë çmimi nga cookie-ja.
+    $makina_cmimi = 0;
+    $cmimi_total  = 0;
 }
 
 
@@ -101,10 +106,15 @@ try {
 
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    csrf_verify(); // V8: refuzon POST pa token të vlefshëm (403)
+
     if ($db === null) {
         $error = "Lidhja me databazën dështoi. Kontrollo MySQL.";
     } elseif (!$vetura_id) {
         $error = "Vetura nuk u gjet. Kthehu dhe zgjidh sërish.";
+    } elseif ((int)($vetura_row["disponueshme"] ?? 0) !== 1) {
+        // N2: vetura e hequr nga oferta (disponueshme = 0) nuk mund të rezervohet.
+        $error = "Kjo veturë nuk është e disponueshme për rezervim.";
     } else {
         try {
 
@@ -270,6 +280,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             </p>
 
             <form method="POST" id="form-konfirmo">
+                <?= csrf_field() ?>
                 <button name="konfirmo" type="submit" class="btn-konfirmo" id="btn-konfirmo">
                     ✅ Konfirmo Rezervimin
                 </button>

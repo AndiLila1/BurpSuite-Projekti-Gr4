@@ -7,9 +7,11 @@ $(document).ready(function () {
         $.ajax({
             url: 'ajax/vehicle_action.php',
             method: 'POST',
+            headers: { 'X-CSRF-Token': $('#csrf-token').val() },
             data: {
                 action: 'delete',
-                id: vehicleId
+                id: vehicleId,
+                csrf_token: $('#csrf-token').val()
             },
             dataType: 'json',
             success: function (response) {

@@ -234,26 +234,26 @@ $periudhaFundit = $_COOKIE["periudha_fundit"] ?? "";
                         <label>Data e pranimit</label>
                         <input type="date" name="data_pranimit"
                             min="<?php echo $dataSot; ?>"
-                            value="<?php echo $_POST['data_pranimit'] ?? ''; ?>">
+                            value="<?php echo htmlspecialchars($_POST['data_pranimit'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                     </div>
 
                     <div class="item">
                         <label>Ora e pranimit</label>
                         <input type="time" name="ora_pranimit"
-                            value="<?php echo $_POST['ora_pranimit'] ?? ''; ?>">
+                            value="<?php echo htmlspecialchars($_POST['ora_pranimit'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                     </div>
 
                     <div class="item">
                         <label>Data e dorëzimit</label>
                         <input type="date" name="data_dorezimit"
                             min="<?php echo $dataSot; ?>"
-                            value="<?php echo $_POST['data_dorezimit'] ?? ''; ?>">
+                            value="<?php echo htmlspecialchars($_POST['data_dorezimit'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                     </div>
 
                     <div class="item">
                         <label>Ora e dorëzimit</label>
                         <input type="time" name="ora_dorezimit"
-                            value="<?php echo $_POST['ora_dorezimit'] ?? ''; ?>">
+                            value="<?php echo htmlspecialchars($_POST['ora_dorezimit'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                     </div>
 
                     <input type="hidden" id="data-sot" value="<?php echo $dataSot; ?>">
