@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/*Body-Main */
+
+#cointaineriregjistrohu{
+     display: flex;
+     gap:250px;
+     align-items: center;
+     background:
+     linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+     url("../Photos/BgRegjistrohu.png")no-repeat center;
+     background-size: cover;
+     border-top:1.5px solid rgba(203, 160, 70, 1);
+     height: 600px;
+     color: #CBA046; 
+}
+#cointainer1{
+  margin-left: 370px;
+  line-height: 35px;
+   display: none;
+}
+
+.ngjyratbrendainput{
+    background-color: #000;
+    border: 1.5px solid rgba(203, 160, 70, 1);
+    color:gray;
+}
+
+input::placeholder{
+    padding-left:10px ;
+}
+input:not(.fotojadhebuttoni){
+    height:22px;
+    width: 220px;
+    border-radius: 5px;
+}
+#cointainer2{
+    line-height: 28px;
+    margin-bottom: 73px;
+     display: none;
+}
+#Titulli{
+    background-color: rgba(203, 160, 70, 1) ;
+    border-radius: 4px;
+}
+#submit{
+    background-color:  rgba(203, 160, 70, 1);
+    margin-left: 60px;
+    margin-top: 50px;
+    border: 1px solid black;
+    border-radius: 3px;
+    width: 100px;
+    height: 24px;
+}
+.upload-license-btn {
+    width: 60px;
+    height: 25px;
+    background-color: rgba(203, 160, 70, 1);
+    border: none;
+    border-radius: 10px;
+    color: #000;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.upload-license-btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
+}
+#image3 {
+    margin-right: 8px;
+}
+#fileInput{
+    display: none;
+}
+
+
+

@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* pjesa e kontaktit */
+main{
+    position: relative; 
+    height:850px;
+    background-image:url("../Photos/BgKontakti1.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: "Poppins", Arial, sans-serif;
+    
+}
+
+#containerkontakto{
+   display: flex;
+   margin-left: 250px;
+   padding-top: 50px;
+   gap:350px;
+   
+}
+#left1{
+    width:240px;
+    line-height: 35px;
+    margin-top: 9px;
+    display:none;
+}
+label{
+    color:#ffffff;
+   
+}
+fieldset{
+    width: 500px;
+    text-align: center;
+    border: none;
+
+}
+.inputat{
+     width: 240px;
+    height: 24px;
+    border-radius: 1px;
+    border:1px solid  #CBA046;  
+    background-color: inherit;
+    border-radius: 3px;
+    padding:8px;
+    color:white;
+
+
+}
+textarea{
+    width: 240px;
+    height: 60px;
+    text-align: center;
+    border-radius: 3px;
+    background-color:inherit;
+    border:1px solid  #CBA046;
+    padding : 18px;
+    color:white;
+}
+#butonisubmit{
+    align-items: center;
+    background-color: #CBA046 ;
+    height: 30px;
+    width: 135px;
+    border-radius: 5px;
+      
+}
+#butonisubmit:hover{
+    color:white;
+}
+#video1{
+   
+    width: 240px;
+    height: 300px;
+    border:1px solid #CBA046;
+}
+#right1{
+   color:white;
+   line-height: 50px;
+   display: none;
+}
+#lokacioni1{
+    width: 40px;
+    height: 40px;
+}
+#lokacioni{
+    display: flex;
+    gap:10px;
+}
+hr{
+    background-color:#CBA046;
+    height: 2px;
+    border: none;
+}
+.kontakti2 {
+    display: flex;
+    align-items: center;
+    gap: 20px; 
+    margin-bottom: 10px;
+}
+
+.kontakti-item {
+    margin-right: 20px; 
+}
+

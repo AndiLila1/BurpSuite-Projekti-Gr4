@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+.login-bg {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: url("../Logo/RS6.jpg") no-repeat center center;
+    background-size: cover;
+}
+
+.login-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.80);
+}
+
+.login-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 450px;            
+    padding: 40px 35px;
+    background: rgba(0,0,0,0.55);
+    border-left: 5px solid #d4af37; 
+    border-radius: 10px;
+    color: white;
+    z-index: 10;
+}
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #d4af37;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #e2e2e2;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.gold-link {
+    color: #d4af37;
+    text-decoration: none;
+}
+
+.gold-link:hover {
+    color: #b374ff;
+}
+
+.input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 15px;
+    border: 1px solid #d4af37;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.forgot {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: #dcdcdc;
+    text-decoration: none;
+}
+
+.forgot:hover {
+    color: #b374ff;
+}
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    background: #d4af37;      
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-login:hover {
+    background: #b374ff;      
+    color: white;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    padding-top: 100px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.75);
+    backdrop-filter: blur(3px);
+}
+
+.modal-content {
+    background-color: #111;
+    margin: auto;
+    padding: 25px 30px;
+    border: 2px solid #d4af37;
+    width: 400px;
+    border-radius: 10px;
+    color: white;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.close {
+    float: right;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #d4af37;
+}
+
+.close:hover {
+    color: #b374ff;
+}
+
+.modal-title {
+    color: #d4af37;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.modal-text {
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.modal-input {
+    margin-bottom: 20px;
+}
+

@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+#container{
+      display: flex;
+        gap:250px;
+        align-items: center;
+        background-color:rgb(0, 0, 0);
+        border-top:1.5px solid rgba(203, 160, 70, 1);
+        height: 300px;
+       color: #CBA046; 
+       font-size: 15px;
+}
+#logoja{
+    width:300px ;
+    height: 150px;
+}
+#images{
+    display: flex;
+    gap:50px;
+}
+#centerdiv{
+  line-height: 50px;
+  margin-top: 5px; 
+}
+#left-side{
+    padding: 0 0 0 150px;
+    line-height: 30px;
+    margin-top: 15px;
+}
+#right-side{
+     line-height: 50px;
+     margin-top: 5px;
+ 
+}
+.effect:hover{
+     color: #b374ff;
+     transform: translateY(-2px) scale(1.12);
+}
+
+
+a{
+    text-decoration: none;
+    color:inherit ;
+}
+#images img {
+    cursor: pointer;
+    width:30px;
+    height:30px;
+}
+
+#images img:hover {
+    transform: scale(1.4);
+    transition: 0.25s ease;
+}
+
+#copyright {
+    width: 100%;
+    text-align: center;
+    padding: 0 0 5px 0;
+    background-color: black;
+    color: #CBA046;
+    font-size: inherit;
+    
+}

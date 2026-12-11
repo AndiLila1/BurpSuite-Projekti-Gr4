@@ -1,0 +1,382 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, rgba(203, 160, 70, 0.16), transparent 35%),
+                radial-gradient(circle at bottom right, rgba(60, 100, 255, 0.12), transparent 30%),
+                #04081A;
+    font-family: "Poppins", sans-serif;
+    color: #fff;
+}
+
+.admin-dashboard {
+    width: 95%;
+    max-width: 1240px;
+    margin: 60px auto 80px;
+    padding: 0 20px;
+}
+
+.alert {
+    width: 100%;
+    border-radius: 18px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.alert-success {
+    background: rgba(203, 160, 70, 0.18);
+    border: 1px solid rgba(203, 160, 70, 0.32);
+    color: #fff8d1;
+}
+
+.alert-danger {
+    background: rgba(211, 63, 79, 0.16);
+    border: 1px solid rgba(211, 63, 79, 0.3);
+    color: #ffd6dc;
+}
+
+.profile-header {
+    display: grid;
+    grid-template-columns: 120px auto;
+    gap: 24px;
+    align-items: center;
+    padding: 32px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(10px);
+}
+
+.profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #CBA046 0%, #ffeb88 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #101010;
+    font-size: 44px;
+    font-weight: 800;
+    text-transform: uppercase;
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,0.12);
+}
+
+.profile-info h1 {
+    margin: 0;
+    font-size: clamp(28px, 2.5vw, 36px);
+    color: #fff;
+}
+
+.profile-info p {
+    margin: 10px 0 0;
+    color: #d9d9d9;
+    font-size: 15px;
+    max-width: 720px;
+}
+
+.profile-info .role {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 16px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(203, 160, 70, 0.18);
+    color: #f8e6a3;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.admin-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.summary-card {
+    padding: 28px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
+}
+
+.summary-card h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    color: #CBA046;
+}
+
+.summary-card .stat-number {
+    margin: 0 0 10px;
+    font-size: 44px;
+    color: #fff;
+}
+
+.summary-card p {
+    margin: 0;
+    color: #dcdcdc;
+}
+
+.admin-add-user {
+    margin-top: 36px;
+}
+
+.admin-add-user h2 {
+    margin-bottom: 22px;
+    color: #CBA046;
+    font-size: 26px;
+}
+
+.admin-add-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field label {
+    color: #d4d4d4;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.admin-add-form input,
+.admin-add-form input[type="file"] {
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 14px;
+}
+
+.admin-add-form input:focus,
+.admin-add-form input[type="file"]:focus {
+    outline: none;
+    border-color: #CBA046;
+    box-shadow: 0 0 0 3px rgba(203, 160, 70, 0.12);
+}
+
+.admin-add-form input[type="file"] {
+    cursor: pointer;
+}
+
+.field-note {
+    display: block;
+    margin-top: 6px;
+    color: #c5c5c5;
+    font-size: 12px;
+}
+
+.form-actions {
+    grid-column: span 2;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.card {
+    margin-top: 32px;
+    padding: 28px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16);
+}
+
+.card h2 {
+    margin-bottom: 18px;
+    color: #CBA046;
+    font-size: 24px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.admin-users,
+.admin-messages {
+    margin-top: 32px;
+}
+
+.admin-users table,
+.admin-messages table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 720px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.admin-users th,
+.admin-users td,
+.admin-messages th,
+.admin-messages td {
+    padding: 16px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: left;
+    color: #f2f2f2;
+    font-size: 14px;
+}
+
+.admin-users th,
+.admin-messages th {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #CBA046;
+    font-weight: 700;
+    background: rgba(255,255,255,0.04);
+}
+
+.admin-users tbody tr,
+.admin-messages tbody tr {
+    transition: background 0.2s ease;
+}
+
+.admin-users tbody tr:nth-child(odd),
+.admin-messages tbody tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.admin-users tbody tr:hover,
+.admin-messages tbody tr:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.admin-users td:last-child,
+.admin-messages td:last-child {
+    width: 150px;
+}
+
+.admin-messages td.message-cell {
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-width: 320px;
+}
+
+.user-delete-form {
+    display: inline-flex;
+}
+
+.user-delete-button,
+.vehicle-delete-ajax,
+.btn {
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.user-delete-button,
+.vehicle-delete-ajax {
+    background: #d33f4f;
+    color: #fff;
+}
+
+.user-delete-button:hover,
+.vehicle-delete-ajax:hover,
+.btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 24px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #fff;
+    transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #3d63ff 0%, #CBA046 100%);
+    box-shadow: 0 12px 30px rgba(48, 92, 255, 0.18);
+}
+
+.btn-danger {
+    background: #d33f4f;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
+}
+
+.vehicle-delete-ajax {
+    min-width: 120px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 26px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #3d63ff, #CBA046);
+    color: #fff;
+}
+
+.btn-danger {
+    background: #d33f4f;
+    color: #fff;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.94;
+}
+
+@media (max-width: 980px) {
+    .admin-overview {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .profile-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .admin-users table,
+    .table-wrapper {
+        min-width: 0;
+    }
+
+    .admin-users th,
+    .admin-users td {
+        padding: 14px 12px;
+    }
+}

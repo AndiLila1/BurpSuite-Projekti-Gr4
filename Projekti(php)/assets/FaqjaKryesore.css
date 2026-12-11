@@ -1,0 +1,243 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #04081A;
+    font-family: "Poppins", sans-serif;
+}
+
+.korniza {
+    width: 97.5%;
+    height: 500px;
+    margin: 20px auto;
+    border: 2px solid #4B5BFF;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.brenda {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-image: url("../Photos/BlackRevuelto.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.brenda::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.50);
+}
+
+select {
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    backdrop-filter: blur(3px);
+}
+
+select option {
+    color: black;
+}
+
+.form-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    margin: 0 auto;
+    color: white;
+}
+
+.form-wrapper h1 {
+    font-size: 36px;
+    margin: 0;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.form-wrapper h3 {
+    font-size: 22px;
+    margin: 5px 0 15px;
+    font-weight: 500;
+    color: #CBA046;
+}
+
+.forma {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 180px;
+}
+
+.item:hover {
+    transform: scale(1.04);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+label {
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: #e0e6ff;
+    font-size: 15px;
+}
+
+input {
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    backdrop-filter: blur(3px);
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.30);
+}
+
+.button {
+    background: linear-gradient(135deg, #3d63ff, #CBA046);
+    border: none;
+    color: white;
+    padding: 13px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    height: 47px;
+    margin-top: 26px;
+    transition: 0.2s;
+}
+
+.button:hover {
+    transform: scale(1.04);
+    background: linear-gradient(135deg, #CBA046, #3d63ff);
+}
+
+.category-offers {
+    width: 92%;
+    margin: 10px auto;
+    color: white;
+}
+
+.category-offers h2 {
+    text-align: center;
+    font-size: 30px;
+    color: #CBA046;
+    margin-bottom: 25px;
+}
+
+.categories-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding: 10px 5px;
+}
+
+.cat-box {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 22px;
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    width: 300px;
+    min-width: 300px;
+}
+
+.cat-box h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.cat-box.premium h3 {
+    color: #CBA046;
+}
+
+.cat-box.luxury h3 {
+    color: #3d63ff;
+}
+
+.cat-box.ultra h3 {
+    color: #ff5a5a;
+}
+
+.cars-list {
+    font-size: 13.5px;
+    opacity: 0.85;
+    margin-bottom: 18px;
+}
+
+.plan-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.plan {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 18px;
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+    transition: 0.2s;
+}
+
+.plan:hover {
+    transform: translateY(-5px);
+    border-color: #CBA046;
+}
+
+.plan h4 {
+    font-size: 17px;
+    margin: 0 0 6px;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #CBA046;
+}
+
+.reserve {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #3d63ff, #CBA046);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.reserve:hover {
+    transform: scale(1.04);
+    background: linear-gradient(135deg, #CBA046, #3d63ff);
+}
+
